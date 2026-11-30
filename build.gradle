@@ -1,0 +1,58 @@
+import java.text.SimpleDateFormat
+
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'com.github.romanqed'
+var projectName = 'shortener'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'com.google.code.gson:gson:2.15.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    manifest {
+        var date = new Date()
+        var javaVersion = System.getProperty("java.version")
+        var vmVendor = System.getProperty("java.vm.vendor")
+        var vmVersion = System.getProperty("java.vm.version")
+
+        attributes(
+                'Main-Class': 'com.github.romanqed.shortener.Main',
+                'Created-By': String.format("%s (%s %s)", javaVersion, vmVendor, vmVersion),
+                'Gradle-Version': "Gradle $gradle.gradleVersion",
+                'Build-Date': new SimpleDateFormat("yyyy-MM-dd").format(date),
+                'Build-Time': new SimpleDateFormat("HH:mm:ss.SSSZ").format(date),
+                'Built-By': 'Roman Bakaldin',
+                'Bundle-Name': 'URL Shortener',
+                'Bundle-Version': version,
+                'Bundle-SymbolicName': projectName,
+                'Implementation-Title': projectName,
+                'Implementation-Vendor': 'github.com/romanqed',
+                'Implementation-Version': version,
+                'Specification-Title': projectName,
+                'Specification-Vendor': 'github.com/romanqed',
+                'Specification-Version': version
+        )
+    }
+}
+
+shadowJar {
+    archiveBaseName.set(projectName)
+    archiveClassifier.set('')
+    archiveVersion.set('')
+}
