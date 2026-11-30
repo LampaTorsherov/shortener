@@ -31,13 +31,13 @@ public final class ConsoleApplication {
               logout                 Clear current user session
               help                   Display this message
               exit                   Exit the application
-            
+
             Examples:
               create https://github.com 10
               open aBc123
               short://aBc123
               limit aBc123 20
-            
+
             A new user is automatically registered on the first
             link creation if no user is currently selected.
             """;
@@ -74,7 +74,7 @@ public final class ConsoleApplication {
                         Visits:     %d/%d
                         Expires at: %s
                         Exhausted:  %s
-                        
+
                         """, PREFIX,
                 link.id(),
                 link.url(),

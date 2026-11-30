@@ -3,6 +3,7 @@ import java.text.SimpleDateFormat
 plugins {
     id 'java'
     id 'com.gradleup.shadow' version '9.6.1'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 group = 'com.github.romanqed'
@@ -55,4 +56,18 @@ shadowJar {
     archiveBaseName.set(projectName)
     archiveClassifier.set('')
     archiveVersion.set('')
+}
+
+spotless {
+    java {
+        target 'src/**/*.java'
+        indentWithSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+    format('misc') {
+        target '*.gradle', '*.json', '.gitignore', '.editorconfig'
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }
