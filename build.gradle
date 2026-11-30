@@ -61,7 +61,7 @@ shadowJar {
 spotless {
     java {
         target 'src/**/*.java'
-        indentWithSpaces(4)
+        leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
     }
